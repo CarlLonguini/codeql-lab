@@ -6,6 +6,8 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 9 * * 2'
 
 permissions:
   contents: read
@@ -28,5 +30,6 @@ jobs:
         with:
           languages: javascript-typescript
           build-mode: none
+          queries: security-extended
       - name: Executar análise
         uses: github/codeql-action/analyze@v4
